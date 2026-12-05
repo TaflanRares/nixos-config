@@ -67,20 +67,22 @@
 
 stdenv.mkDerivation rec {
   pname = "stm32cubemx";
-  version = "6.17.0";
+  version = "6.19.0";
+  installerBin = "SetupSTM32CubeMX-6.19_0";
   dontWrapQtApps = true;
 
   autoPatchelfIgnoreMissingDeps = [
     "libQt6WaylandEglClientHwIntegration.so.6"
+    "libc.so.8"
     "libavcodec.so" "libavcodec.so.54" "libavcodec.so.56" "libavcodec.so.57" "libavcodec.so.58" "libavcodec.so.59" "libavcodec.so.60"
     "libavformat.so" "libavformat.so.54" "libavformat.so.56" "libavformat.so.57" "libavformat.so.58" "libavformat.so.59" "libavformat.so.60"
     "libavcodec-ffmpeg.so.56" "libavformat-ffmpeg.so.56" "libasound.so.2"
   ];
 
   src = requireFile {
-    name = "stm32cubemx-lin-v6-17-0.zip";
+    name = "SetupSTM32CubeMX-6.19.0-Lin-x86_64.zip";
     url = "https://www.st.com/en/development-tools/stm32cubemx.html";
-    sha256 = "sha256-mXEratSn145g08Fs/8UpvW13IRo4HJyl3Sv/jBEBJkg=";
+    sha256 = "sha256-cQs7NMyyQFfhwohchHaYmXFAnfkFfcFgIzvrfSnS9cc=";
   };
 
   nativeBuildInputs = [ makeWrapper unzip autoPatchelfHook patchelf coreutils findutils bash proot less gnugrep gnused file auto-patchelf imagemagick ];
@@ -131,7 +133,7 @@ stdenv.mkDerivation rec {
         fi
       fi
     done
-    chmod +x SetupSTM32CubeMX-${version}
+    chmod +x ${installerBin}
     cd ..
   '';
 
@@ -153,7 +155,7 @@ stdenv.mkDerivation rec {
       <com.st.microxplorer.install.MXFinishPanel id="finish.panel"/>
     </AutomatedInstallation>
     EOF
-    chmod +x SetupSTM32CubeMX-${version}
+    chmod +x ${installerBin}
     export INSTALL4J_JAVA_HOME=$PWD/jre
     export JAVA_HOME=$PWD/jre
     export PATH=$PWD/jre/bin:${coreutils}/bin:${bash}/bin:${proot}/bin:${stdenv.cc.cc.lib}/bin:$PATH
@@ -162,7 +164,7 @@ stdenv.mkDerivation rec {
     ln -sf ${bash}/bin/bash $PWD/bin/bash
     ln -sf ${bash}/bin/sh $PWD/bin/sh
     proot --bind=/nix --rootfs=$PWD --cwd=/ \
-      ${bash}/bin/bash -c 'export PATH=/bin:/usr/bin; export LD_LIBRARY_PATH=/jre/lib ; /jre/bin/java -jar SetupSTM32CubeMX-${version} install.xml'
+      ${bash}/bin/bash -c 'export PATH=/bin:/usr/bin; export LD_LIBRARY_PATH=/jre/lib ; /jre/bin/java -jar ${installerBin} install.xml'
     chmod -R u+rwX install-root
     mkdir -p $out/opt
     cp -r install-root/* $out/opt/

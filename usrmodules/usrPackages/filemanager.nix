@@ -20,6 +20,11 @@
     notify = true; 
   };
 
+  # In-terminal images
+  home.packages = with pkgs; [
+    ueberzugpp
+  ];
+
   # TUI file manager
   programs.yazi = {
     enable = true;
@@ -37,6 +42,15 @@
         nvim = [
           { run = "nvim \"$@\""; block = true; desc = "Open in Neovim"; }
         ];
+        pdf = [
+          { run = "xdg-open \"$1\""; orphan = true; desc = "Open PDF"; }
+        ];
+        onlyoffice = [
+          { run = "onlyoffice-desktopeditors \"$1\""; orphan = true; desc = "Open in ONLYOFFICE"; }
+        ];
+        xdg = [
+          { run = "xdg-open \"$1\""; orphan = true; desc = "Open with default app"; }
+        ];
         noop = [
           { run = "true"; orphan = true; desc = "Do nothing"; }
         ];
@@ -47,6 +61,25 @@
         rules = [
           # Catch directories and do nothing
           { mime = "inode/directory"; use = "noop"; }
+          # Document formats
+          { mime = "application/pdf"; use = "pdf"; }
+          { mime = "application/msword"; use = "onlyoffice"; }
+          { mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"; use = "onlyoffice"; }
+          { mime = "application/vnd.oasis.opendocument.text"; use = "onlyoffice"; }
+          { mime = "application/vnd.ms-excel"; use = "onlyoffice"; }
+          { mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"; use = "onlyoffice"; }
+          { mime = "application/vnd.oasis.opendocument.spreadsheet"; use = "onlyoffice"; }
+
+          # Media/images use desktop defaults
+          { mime = "image/*"; use = "xdg"; }
+          { mime = "video/*"; use = "xdg"; }
+          { mime = "audio/*"; use = "xdg"; }
+
+          # Archives
+          { mime = "application/zip"; use = "xdg"; }
+          { mime = "application/x-tar"; use = "xdg"; }
+          { mime = "application/x-7z-compressed"; use = "xdg"; }
+
           # Default fallback
           { mime = "*"; use = "nvim"; }
         ];

@@ -29,6 +29,7 @@
       numpy
       pandas
       matplotlib
+      scikit-learn
       # serial tools
       pyserial
       # docs

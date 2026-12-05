@@ -35,6 +35,8 @@
       "wheel"
       "dialout"
       "libvirtd"
+      "qemu"
+      "kvm"
     ];
     packages = with pkgs; [
       tree

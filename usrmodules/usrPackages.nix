@@ -27,12 +27,12 @@ in
     # Media / chat
     obs-studio
     spotify
-    vesktop
 
     # Gaming
     protonup-ng
     mangohud
     prismlauncher
+    deadlock-mod-manager
   ];
 
   imports =

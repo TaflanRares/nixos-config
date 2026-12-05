@@ -34,6 +34,6 @@
 
   environment.systemPackages = [ pkgs.virtio-win ];
 
-  # Optional: USB passthrough (e.g. ST-Link into the guest)
-  # virtualisation.spiceUSBRedirection.enable = true;
+  # virt-manager USB passthrough via SPICE.
+  virtualisation.spiceUSBRedirection.enable = true;
 }
