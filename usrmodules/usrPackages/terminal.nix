@@ -2,74 +2,43 @@
 
 {
   # Terminal + shell
-  programs.alacritty = {
+  programs.kitty = {
     enable = true;
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 12;
+    };
     settings = {
-      window.opacity = 0.78;
-
-      colors = {
-        primary = {
-          background = "0x050505";
-          foreground = "0xe6edf3";
-        };
-
-        normal = {
-          black = "0x1b1f2a";
-          red = "0xff6b6b";
-          green = "0x7ee787";
-          yellow = "0xf2cc60";
-          blue = "0x79c0ff";
-          magenta = "0xd2a8ff";
-          cyan = "0x56d4dd";
-          white = "0xc9d1d9";
-        };
-
-        bright = {
-          black = "0x4b5563";
-          red = "0xff7b72";
-          green = "0x8ddb8c";
-          yellow = "0xffd866";
-          blue = "0x8cc8ff";
-          magenta = "0xe2b5ff";
-          cyan = "0x6fe3ea";
-          white = "0xf0f6fc";
-        };
-      };
-
-      font = {
-        normal.family = "JetBrainsMono Nerd Font";
-        size = 12;
-      };
-
-      selection.save_to_clipboard = true;
-
-      keyboard.bindings = [
-        # Keep standard terminal shortcuts explicit.
-        { key = "V"; mods = "Control|Shift"; action = "Paste"; }
-        { key = "Insert"; mods = "Shift"; action = "Paste"; }
-        { key = "C"; mods = "Control|Shift"; action = "Copy"; }
-
-        # Convenience: allow Ctrl+V paste directly.
-        { key = "V"; mods = "Control"; action = "Paste"; }
-      ];
-
-      hints.enabled = [
-        {
-          regex = "((https?|ftp|file)://|mailto:)[^[:space:]<>\"`]+";
-          hyperlinks = true;
-          command = "xdg-open";
-          post_processing = true;
-          mouse = {
-            enabled = true;
-            mods = "Control";
-          };
-        }
-      ];
-
-      cursor.style = {
-        shape = "Beam";
-        blinking = "Off";
-      };
+      background_opacity = "0.85";
+      copy_on_select = "yes";
+      open_url_with = "xdg-open";
+      url_style = "curly";
+      cursor_shape = "beam";
+      cursor_blink_interval = 0;
+      background = "#050505";
+      foreground = "#e6edf3";
+      color0 = "#1b1f2a";
+      color1 = "#ff6b6b";
+      color2 = "#7ee787";
+      color3 = "#f2cc60";
+      color4 = "#79c0ff";
+      color5 = "#d2a8ff";
+      color6 = "#56d4dd";
+      color7 = "#c9d1d9";
+      color8 = "#4b5563";
+      color9 = "#ff7b72";
+      color10 = "#8ddb8c";
+      color11 = "#ffd866";
+      color12 = "#8cc8ff";
+      color13 = "#e2b5ff";
+      color14 = "#6fe3ea";
+      color15 = "#f0f6fc";
+    };
+    keybindings = {
+      "ctrl+shift+v" = "paste_from_clipboard";
+      "shift+insert" = "paste_from_clipboard";
+      "ctrl+shift+c" = "copy_to_clipboard";
+      "ctrl+v" = "paste_from_clipboard";
     };
   };
 
@@ -91,13 +60,17 @@
       PROMPT='%K{#99ffcc}%F{#000000}%B %~ %b%f%k%F{#99ffcc} %f'
     '';
 
+    shellAliases = {
+      icat = "kitty +kitten icat";
+    };
+
   };
 
   xdg.desktopEntries.zsh = {
     name = "Zsh";
     genericName = "Shell";
-    comment = "Open Zsh in Alacritty";
-    exec = "alacritty -e zsh";
+    comment = "Open Zsh in Kitty";
+    exec = "kitty -e zsh";
     icon = "utilities-terminal";
     terminal = false;
     categories = [ "System" "Utility" "TerminalEmulator" ];

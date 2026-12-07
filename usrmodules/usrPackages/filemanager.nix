@@ -2,9 +2,9 @@
 
 {
 
-  # Let Exo/Thunar resolve TerminalEmulator to alacritty.
+  # Let Exo/Thunar resolve TerminalEmulator to kitty.
   home.file.".config/xfce4/helpers.rc".text = ''
-    TerminalEmulator=alacritty
+    TerminalEmulator=kitty
     TerminalEmulatorDismissed=true
   '';
 
@@ -19,11 +19,6 @@
     automount = true;
     notify = true; 
   };
-
-  # In-terminal images
-  home.packages = with pkgs; [
-    ueberzugpp
-  ];
 
   # TUI file manager
   programs.yazi = {

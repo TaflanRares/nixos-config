@@ -207,7 +207,7 @@
           pinned = [
             "zen-beta"
             "steam"
-            "alacritty"
+            "kitty"
           ];
         };
 
