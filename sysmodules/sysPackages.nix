@@ -48,8 +48,6 @@
       pkgs.onlyoffice-desktopeditors
 
       # Files
-      thunar
-      thunar-archive-plugin
       tumbler
       ffmpegthumbnailer
 

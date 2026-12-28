@@ -15,6 +15,7 @@
       plugins = {
         enabled = [
           "noctalia/mpvpaper"
+          "prponkshe/umbriel-displays"
         ];
       };
 
@@ -95,7 +96,6 @@
           { type = "notification"; }
           { type = "mic_mute"; }
           { type = "clipboard"; }
-          { type = "keyboard_layout"; }
         ];
       };
 
@@ -350,14 +350,15 @@
         blur = {
           enabled = true;
           optimized = true;
-          passes = 2;
-          radius = 6;
-          noise = 0.02;
+          passes = 4;
+          radius = 12;
+          noise = 0.05;
           brightness = 0.9;
           contrast = 0.9;
           saturation = 1.1;
         };
       };
+
       layer_rule = [
         {
           match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$";
@@ -366,14 +367,40 @@
           blur_optimized = false;
         }
       ];
-      output.eDP-1.workspace_axis = "horizontal";
-      layout.gap = 0;
-      include.optional.files = [ "/home/rares/.config/umbriel/noctalia.toml" ];
+
+      layout = {
+        gap = 0;
+        mode = "dwindle";
+      };
+
+      include.optional.files = [
+        "/home/rares/.config/umbriel/noctalia.toml"
+        "/home/rares/.config/umbriel/outputs.toml"
+      ];
+
       keybinds = (builtins.removeAttrs defaultKeybinds [ "Mod" ]) // {
         "Mod+R" = "spawn noctalia msg panel-toggle launcher";
         "Mod+Q" = "spawn kitty";
+        "Mod+E" = "spawn kitty -e yazi";
         "Mod+C" = "window-close";
+        "Mod+Print" = "spawn noctalia msg screenshot-fullscreen"; 
+        "Mod+Shift+Print" = "spawn noctalia msg screenshot-region";
       };
+
+      window_rule = [
+        {
+          match.is_fullscreen = true;
+          border_width = 0;
+        }
+        {
+          match.is_maximized_to_edges = true;
+          border_width = 0;
+        }
+        {
+          match.is_alone = true;
+          default_maximize = true;
+        }
+      ];
     };
   };
 }

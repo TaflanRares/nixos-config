@@ -18,12 +18,26 @@
   # XDG portal
   xdg.portal = {
     enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-hyprland];
+    extraPortals = [ pkgs.xdg-desktop-portal-hyprland pkgs.xdg-desktop-portal-termfilechooser ];
+    config = {
+      common = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+      };
+      hyprland = {
+        default = [ "hyprland" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+      };
+      umbriel = {
+        default = [ "umbriel" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+      };
+    };
   };
 
   # Greeter
   services.displayManager = {
-    defaultSession = "hyprland";
+    defaultSession = "umbriel";
   };
  
   services.greetd.enable = true;
@@ -32,7 +46,7 @@
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
-      session.default = "Hyprland (uwsm-managed)";
+      session.default = "Umbriel";
       user.default = "rares";
       cursor = {
         theme = "Bibata-Modern-Ice";

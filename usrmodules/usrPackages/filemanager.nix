@@ -2,10 +2,15 @@
 
 {
 
-  # Let Exo/Thunar resolve TerminalEmulator to kitty.
-  home.file.".config/xfce4/helpers.rc".text = ''
-    TerminalEmulator=kitty
-    TerminalEmulatorDismissed=true
+  # Use Yazi in Kitty for desktop file picker requests.
+  xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+    [filechooser]
+    cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+    # The portal removes shell quotes while parsing env values; keep the title a single word.
+    env=TERMCMD=${lib.getExe config.programs.kitty.package} --title FileChooser
+    env=PATH=${lib.makeBinPath [ config.programs.yazi.package pkgs.coreutils pkgs.gnused ]}:/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin
+    open_mode=suggested
+    save_mode=suggested
   '';
 
   # Special user dirs (documents/desktop/etc)
