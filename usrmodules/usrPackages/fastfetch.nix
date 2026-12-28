@@ -10,7 +10,7 @@
 
       logo = {
         type = "data";
-        source = builtins.readFile ../../config/fastfetch1.txt;
+        source = builtins.readFile ../../config/fastfetch/fastfetch6_corje.txt;
 
         padding = {
           top = 0;

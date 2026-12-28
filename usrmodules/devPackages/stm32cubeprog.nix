@@ -1,4 +1,4 @@
-{ lib, stdenv, requireFile, autoPatchelfHook, unzip, openjdk, writeShellScript, buildFHSEnv, libusb1, glib, libz, libkrb5, openssl, xorg, icoutils, qt6Packages, gtk3, pcsclite, wrapGAppsHook3, makeWrapper, copyDesktopItems, makeDesktopItem}:
+{ lib, stdenv, requireFile, autoPatchelfHook, unzip, openjdk, writeShellScript, buildFHSEnv, libusb1, glib, libz, libkrb5, openssl, libx11, icoutils, qt6Packages, gtk3, pcsclite, wrapGAppsHook3, makeWrapper, copyDesktopItems, makeDesktopItem}:
 let
   pname = "stm32cubeprog";
   version = "2.21.0";
@@ -15,7 +15,7 @@ in
     sha256 = "85e35c46793b2f65f7d19cc06e593cabfbbd459e970d58fb962460a918697af2";
   };
   nativeBuildInputs = [ jdk unzip qt6Packages.wrapQtAppsHook wrapGAppsHook3 copyDesktopItems autoPatchelfHook icoutils ];
-  buildInputs = [ jdk libusb1 glib libz libkrb5 openssl pcsclite xorg.libX11 qt6Packages.qtbase qt6Packages.qtserialport qt6Packages.qtwayland gtk3 ];
+  buildInputs = [ jdk libusb1 glib libz libkrb5 openssl pcsclite libx11 qt6Packages.qtbase qt6Packages.qtserialport qt6Packages.qtwayland gtk3 ];
   unpackCmd = ''
     unzip -d stm32cubeprg $curSrc SetupSTM32CubeProgrammer-${version}.exe
     mkdir -p stm32cubeprg/jre/bin

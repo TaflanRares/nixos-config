@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  options.custom.stm32.enable = lib.mkEnableOption "STM32 tooling (CubeMX, CubeProgrammer)" // {
+  options.custom.stm32.enable = lib.mkEnableOption "STM32 and CAN development tooling" // {
     default = true;
   };
 
@@ -10,6 +10,7 @@
       (pkgs.callPackage ./stm32cubeprog.nix {})
       (pkgs.callPackage ./stm32cubemx.nix {})
       (pkgs.callPackage ./stm32cubemx2.nix {})
+      (pkgs.callPackage ./vectorcandb.nix {})
     ];
   };
 }

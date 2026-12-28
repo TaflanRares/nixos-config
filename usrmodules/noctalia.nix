@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.umbriel.homeModules.default
   ];
 
   programs.noctalia = {
@@ -36,7 +37,7 @@
         padding = 8;
         widget_spacing = 4;
         radius = 0;
-        background_opacity = 1.0;
+        background_opacity = 0.78;
         capsule = false;
 
         start = [
@@ -66,7 +67,7 @@
             enabled = true;
             accordion = false;
             accordion_direction = "end";
-            fill = "surface_variant";
+            fill = "surface_container";
             members = [
               "audio_visualizer"
               "volume"
@@ -163,7 +164,7 @@
           type = "login_box";
 
           settings = {
-            background_color = "surface_variant";
+            background_color = "surface_container";
             background_opacity = 0.88;
             background_radius = 12;
             center_password_text = false;
@@ -214,7 +215,7 @@
         panel = {
           clipboard_placement = "attached";
           open_near_click_clipboard = true;
-          transparency_mode = "soft";
+          transparency_mode = "glass";
         };
 
         screenshot = {
@@ -269,6 +270,10 @@
         source = "community";
         community_palette = "Vesper";
         mode = "dark";
+        templates = {
+          enable_builtin_templates = true;
+          builtin_ids = [ "umbriel" ];
+        };
       };
 
       # Widgets
@@ -332,58 +337,43 @@
     };
   };
 
-
-  # AllBlack
-  home.file.".config/noctalia/palettes/AllBlack.json".text =
-    builtins.toJSON {
-      dark = {
-        mPrimary = "#e5e5e5";
-        mOnPrimary = "#000000";
-        mSecondary = "#999999";
-        mOnSecondary = "#000000";
-        mTertiary = "#666666";
-        mOnTertiary = "#000000";
-        mError = "#ff4444";
-        mOnError = "#000000";
-        mSurface = "#000000";
-        mOnSurface = "#e5e5e5";
-        mSurfaceVariant = "#0a0a0a";
-        mOnSurfaceVariant = "#8a8a8a";
-        mOutline = "#1f1f1f";
-        mShadow = "#000000";
-        mHover = "#141414";
-        mOnHover = "#ffffff";
-
-        terminal = {
-          background = "#000000";
-          foreground = "#e5e5e5";
-          cursor = "#ffffff";
-          cursorText = "#000000";
-          selectionBg = "#e5e5e5";
-          selectionFg = "#000000";
-
-          normal = {
-            black = "#000000";
-            red = "#8a8a8a";
-            green = "#8a8a8a";
-            yellow = "#8a8a8a";
-            blue = "#8a8a8a";
-            magenta = "#8a8a8a";
-            cyan = "#8a8a8a";
-            white = "#e5e5e5";
-          };
-
-          bright = {
-            black = "#333333";
-            red = "#c0c0c0";
-            green = "#c0c0c0";
-            yellow = "#c0c0c0";
-            blue = "#c0c0c0";
-            magenta = "#c0c0c0";
-            cyan = "#c0c0c0";
-            white = "#ffffff";
-          };
+  programs.umbriel = let
+    defaultKeybinds = (builtins.fromTOML (builtins.readFile "${inputs.umbriel}/examples/config.toml")).keybinds;
+  in {
+    enable = true;
+    settings = {
+      general.autostart = [ "noctalia" ];
+      input.touchpad.natural_scroll = true;
+      appearance = {
+        border_width = 1;
+        corner_radius = 0;
+        blur = {
+          enabled = true;
+          optimized = true;
+          passes = 2;
+          radius = 6;
+          noise = 0.02;
+          brightness = 0.9;
+          contrast = 0.9;
+          saturation = 1.1;
         };
       };
+      layer_rule = [
+        {
+          match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$";
+          blur = true;
+          blur_ignore_alpha = 0.6;
+          blur_optimized = false;
+        }
+      ];
+      output.eDP-1.workspace_axis = "horizontal";
+      layout.gap = 0;
+      include.optional.files = [ "/home/rares/.config/umbriel/noctalia.toml" ];
+      keybinds = (builtins.removeAttrs defaultKeybinds [ "Mod" ]) // {
+        "Mod+R" = "spawn noctalia msg panel-toggle launcher";
+        "Mod+Q" = "spawn kitty";
+        "Mod+C" = "window-close";
+      };
     };
+  };
 }

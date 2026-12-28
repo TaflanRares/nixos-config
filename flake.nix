@@ -33,6 +33,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Umbriel
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/v1.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 	};
 
 	outputs = inputs@{ self, nixpkgs, home-manager, ... } :

@@ -6,7 +6,8 @@
     gcc
     gnumake
     cmake
-    ninja
+    # Prefer the standalone executable over the one included by Python packages.
+    (lib.hiPrio ninja)
     pkg-config
 
     # Embedded
@@ -18,7 +19,6 @@
     (lib.lowPrio gdb)
 
     # Arduino
-    arduino-ide
     arduino-cli
 
     # Python & Docs
@@ -30,6 +30,8 @@
       pandas
       matplotlib
       scikit-learn
+      tokenizers
+      torch-bin
       # serial tools
       pyserial
       # docs
@@ -82,6 +84,10 @@
     can-utils # CAN
     libftdi   # FDI boards
     libusb1   # USB utils
+
+    # Windows tooling under Wine
+    wineWow64Packages.full
+    winetricks
 
   ];
 }

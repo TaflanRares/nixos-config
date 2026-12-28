@@ -26,11 +26,6 @@
       vim
       wget
 
-      # Wm
-      waybar
-      hyprlock
-      hyprlauncher
-
       # Screenshot
       grim
       slurp

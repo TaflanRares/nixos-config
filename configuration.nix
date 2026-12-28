@@ -59,12 +59,20 @@
     # Do not retain extra build history unnecessarily.
     keep-derivations = false;
     keep-outputs = false;
-  };
 
-  nix.gc = {
-    automatic = true;
-    dates = "daily";
-    options = "--delete-older-than 7d";
+    # Balance build speed against the laptop's 14 GiB RAM and 16 GiB swap.
+    max-jobs = 2;
+    cores = 2;
+
+    # Prefer prebuilt CUDA packages; NixOS also adds the default cache.nixos.org.
+    substituters = [
+      "https://cache.nixos-cuda.org/"
+      "https://cache.flox.dev"
+    ];
+    trusted-public-keys = [
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
+    ];
   };
 
   systemd.tmpfiles.rules = [

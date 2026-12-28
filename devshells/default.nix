@@ -1,5 +1,10 @@
 { pkgs }:
 
+let
+  python = import ./python.nix { inherit pkgs; };
+in
 {
-  rust   = import ./rust.nix   { inherit pkgs; };
+  default = python;
+  inherit python;
+  rust = import ./rust.nix { inherit pkgs; };
 }

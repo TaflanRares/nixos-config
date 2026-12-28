@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.noctalia-greeter.nixosModules.default
+    inputs.umbriel.nixosModules.default
   ];
 
   # Hyrpland
@@ -25,7 +26,9 @@
     defaultSession = "hyprland";
   };
  
-  services.greetd.enable = true;security.polkit.enable = true;
+  services.greetd.enable = true;
+  security.polkit.enable = true;
+
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
@@ -57,4 +60,10 @@
     corefonts
   ];
 
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
+
+  programs.umbriel.enable = true;
 }
